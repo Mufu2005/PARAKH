@@ -1,0 +1,27 @@
+{
+  "name": "@parakh/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./assessment-data": {
+      "types": "./dist/assessment-data.d.ts",
+      "import": "./dist/assessment-data.js"
+    },
+    "./playwright-test": {
+      "types": "./dist/playwright-test.d.ts",
+      "import": "./dist/playwright-test.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

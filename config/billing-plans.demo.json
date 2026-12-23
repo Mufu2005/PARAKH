@@ -1,0 +1,46 @@
+[
+  {
+    "code": "trial",
+    "version": 1,
+    "name": "Trial",
+    "description": "Proposed FYP demonstration record. Simulated PKR units; not market-validated pricing.",
+    "priceMinor": 0,
+    "currency": "PKR",
+    "durationDays": 14,
+    "assessmentQuota": 5,
+    "enabled": true
+  },
+  {
+    "code": "individual",
+    "version": 1,
+    "name": "Individual",
+    "description": "Proposed FYP demonstration record. Simulated PKR units; not market-validated pricing.",
+    "priceMinor": 1000,
+    "currency": "PKR",
+    "durationDays": 30,
+    "assessmentQuota": 20,
+    "enabled": true
+  },
+  {
+    "code": "professional",
+    "version": 1,
+    "name": "Professional",
+    "description": "Proposed FYP demonstration record. Simulated PKR units; not market-validated pricing.",
+    "priceMinor": 3000,
+    "currency": "PKR",
+    "durationDays": 30,
+    "assessmentQuota": 100,
+    "enabled": true
+  },
+  {
+    "code": "team",
+    "version": 1,
+    "name": "Team",
+    "description": "Proposed FYP demonstration record. Simulated PKR units; not market-validated pricing.",
+    "priceMinor": 8000,
+    "currency": "PKR",
+    "durationDays": 30,
+    "assessmentQuota": 500,
+    "enabled": true
+  }
+]

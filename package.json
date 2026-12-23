@@ -1,0 +1,47 @@
+{
+  "name": "parakh",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <12"
+  },
+  "packageManager": "npm@11.9.0",
+  "workspaces": [
+    "apps/*",
+    "services/local-runner",
+    "packages/*"
+  ],
+  "scripts": {
+    "build:packages": "npm run build -w @parakh/contracts && npm run build -w @parakh/tool-sdk && npm run build -w @parakh/ui",
+    "build": "npm run build:packages && npm run build -w @parakh/api && npm run build -w @parakh/worker && npm run build -w @parakh/local-runner && npm run build -w @parakh/web",
+    "predev:web": "npm run build:packages",
+    "dev:web": "npm run dev -w @parakh/web",
+    "predev:api": "npm run build:packages",
+    "dev:api": "npm run dev -w @parakh/api",
+    "dev:worker": "npm run dev -w @parakh/worker",
+    "dev:runner": "npm run dev -w @parakh/local-runner",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run build:packages && npm run typecheck --workspaces --if-present",
+    "test": "npm run build:packages && npm run test -w @parakh/api",
+    "infra:config": "docker compose config --quiet",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down",
+    "infra:init": "docker compose exec -T mongo mongosh --quiet --eval 'try { rs.status() } catch (e) { if (e.code === 94) { rs.initiate({_id:\"rs0\",members:[{_id:0,host:\"mongo:27017\"}]}) } else { throw e } }'",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.13.0",
+    "globals": "^16.0.0",
+    "prettier": "^3.6.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.0",
+    "typescript-eslint": "^8.46.0"
+  }
+}

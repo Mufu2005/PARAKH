@@ -1,0 +1,13 @@
+.workspace-nav-wrap { overflow-x: auto; border-bottom: 1px solid var(--border); }
+.workspace-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.workspace-nav__link { color: var(--muted); padding: 0.8rem 1rem; text-decoration: none; border-bottom: 2px solid transparent; }
+.workspace-nav__link:hover, .workspace-nav__link:focus-visible { color: var(--text); }
+.workspace-nav__link[aria-current='page'] { color: var(--text); border-bottom-color: var(--text); font-weight: 700; }
+.workspace-context { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 0; }
+.workspace-context__identity { display: flex; gap: 0.75rem; align-items: center; }
+.workspace-context__name { margin: 0; font-weight: 700; }
+.workspace-context__selector { display: flex; gap: 0.75rem; align-items: center; }
+.workspace-context__selector select { min-width: 12rem; }
+.workspace-page-heading { margin-top: 1.5rem; }
+.workspace-view { padding-bottom: 2rem; }
+.workspace-overview-actions { margin-top: 1.5rem; }

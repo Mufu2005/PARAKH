@@ -1,0 +1,814 @@
+/* =========================================================
+   PARAKH — MINIMAL DEVELOPER WORKSPACE
+   Milky off-white, charcoal, bold Roman headings.
+   ========================================================= */
+
+:root {
+  /* Warm surfaces and charcoal foreground */
+  --background: #f7f5ef;
+  --surface: #fffdf8;
+  --surface-muted: #eeece5;
+  --text: #292925;
+  --muted: #68685f;
+  --primary: #292925;
+  --primary-hover: #41413a;
+  --border: #d9d7ce;
+  --border-strong: #a8a79c;
+
+  /* Typography */
+  --font-body: 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-heading: 'Times New Roman', Times, serif;
+  --font-code: 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+  --radius: 12px;
+
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--background);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+input,
+select,
+.card {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: var(--surface);
+  background: var(--text);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+/* Bold Roman headings provide the editorial character. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+h1 {
+  margin-bottom: 22px;
+  font-size: clamp(2.5rem, 4.8vw, 4.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  margin-bottom: 14px;
+  font-size: clamp(1.75rem, 2.5vw, 2.15rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  font-size: 1.4rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+p {
+  line-height: 1.75;
+}
+
+.page {
+  min-height: 100vh;
+  padding: clamp(22px, 4vw, 64px);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Small monospace accents create a restrained developer feel. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-family: var(--font-code);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+}
+
+.eyebrow::before {
+  content: '';
+  flex: 0 0 18px;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+.stack,
+.form-fields {
+  display: grid;
+  gap: 20px;
+}
+
+.form-fields {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-code);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1px solid var(--text);
+  border-radius: 8px;
+  color: var(--surface);
+  background: var(--text);
+  font-family: var(--font-code);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* =========================================================
+   LOGIN AND REGISTRATION
+   ========================================================= */
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(40px, 7vw, 110px);
+  width: 100%;
+  max-width: 1120px;
+  min-height: calc(100vh - 128px);
+  margin: auto;
+}
+
+.intro {
+  padding: 12px 0;
+}
+
+.intro .brand {
+  margin-bottom: clamp(48px, 7vw, 88px);
+}
+
+.intro h1 {
+  max-width: 540px;
+}
+
+.intro-copy {
+  max-width: 405px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.auth-layout > .card {
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
+}
+
+.auth-layout .card > .muted {
+  margin-bottom: 28px;
+  font-size: 0.95rem;
+}
+
+.auth-switch {
+  display: grid;
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.auth-switch > .muted {
+  font-size: 0.88rem;
+}
+
+.form-hint {
+  margin: -8px 0 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   SHARED CARDS AND FORMS
+   ========================================================= */
+
+.card {
+  min-width: 0;
+  padding: clamp(26px, 3.5vw, 42px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 3px 12px rgb(41 41 37 / 2%);
+}
+
+.field {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  color: var(--text);
+  background: var(--surface);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.input::placeholder {
+  color: #77776c;
+  opacity: 1;
+}
+
+.input:hover:not(:disabled) {
+  border-color: var(--text);
+}
+
+.input:focus {
+  border-color: var(--text);
+  background: #ffffff;
+}
+
+select.input {
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+.input:disabled {
+  color: var(--muted);
+  background: var(--surface-muted);
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   BUTTONS AND KEYBOARD FOCUS
+   ========================================================= */
+
+.button {
+  min-height: 46px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.button--primary {
+  color: var(--surface);
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.button--secondary {
+  color: var(--text);
+  background: transparent;
+  border-color: var(--border-strong);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background: var(--surface-muted);
+  border-color: var(--text);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Keep keyboard navigation clearly visible. */
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* =========================================================
+   FEEDBACK
+   ========================================================= */
+
+.notice {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* Restrained colors remain available for meaningful feedback. */
+.notice--error {
+  color: #842e29;
+  border-color: #ddbcb6;
+  background: #fbefeb;
+}
+
+.notice--info {
+  color: #46483c;
+  border-color: #d1d3c0;
+  background: #f0f1e7;
+}
+
+/* =========================================================
+   ORGANIZATION DASHBOARD
+   ========================================================= */
+
+.workspace {
+  max-width: 1180px;
+  margin: auto;
+}
+
+.topbar,
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.topbar {
+  justify-content: space-between;
+  margin-bottom: 44px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.toolbar .button {
+  min-height: 42px;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+}
+
+.welcome {
+  margin: 44px 0 36px;
+}
+
+.welcome h1 {
+  max-width: 900px;
+  font-size: clamp(2.35rem, 4vw, 3.65rem);
+}
+
+.welcome > .muted {
+  max-width: 560px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+}
+
+.dashboard-grid .card h2 {
+  margin-bottom: 26px;
+}
+
+.organization-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+}
+
+.organization-summary h3 {
+  margin: 0;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  background: var(--surface-muted);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: lowercase;
+}
+
+.account-details {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.account-details > div {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.account-details > div:first-child {
+  padding-top: 0;
+}
+
+.account-details > div:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.account-details dt {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-family: var(--font-code);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.account-details dd {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   LOADING AND CONNECTION STATES
+   ========================================================= */
+
+.center-panel {
+  max-width: 480px;
+  margin: 15vh auto;
+}
+
+.center-panel .brand {
+  margin-bottom: 24px;
+}
+
+.center-panel > p {
+  color: var(--muted);
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+}
+
+/* =========================================================
+   RESPONSIVE LAYOUT
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .auth-layout,
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-layout {
+    min-height: auto;
+    max-width: 520px;
+    gap: 32px;
+  }
+
+  .auth-layout > .card {
+    max-width: none;
+    justify-self: stretch;
+  }
+
+  .intro .brand {
+    margin-bottom: 36px;
+  }
+
+  .intro h1 {
+    max-width: 440px;
+    font-size: clamp(2.6rem, 8vw, 3.5rem);
+  }
+
+  .intro-copy {
+    max-width: none;
+    font-size: 0.95rem;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .toolbar {
+    width: 100%;
+  }
+
+  .toolbar .button {
+    flex: 1;
+  }
+
+  .welcome {
+    margin: 32px 0;
+  }
+}
+
+@media (max-width: 400px) {
+  .page {
+    padding: 18px;
+  }
+
+  .card {
+    padding: 24px 20px;
+  }
+
+  .intro h1 {
+    font-size: 2.5rem;
+  }
+
+  .toolbar {
+    gap: 8px;
+  }
+
+  .toolbar .button {
+    padding-inline: 10px;
+  }
+}
+
+/* Respect users who prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .button {
+    transition: none;
+  }
+}
+
+/* Preserve the original capitalization of headings. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-transform: none;
+}
+
+/* Override the role badge's previous lowercase styling. */
+.badge {
+  text-transform: uppercase;
+}
+
+/* Preserve typed text so emails and passwords display accurately. */
+input,
+textarea {
+  text-transform: none;
+}
+
+/* Organization members */
+.members-section {
+  margin-top: 24px;
+}
+
+.members-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.members-header h2 {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.members-header .button {
+  flex-shrink: 0;
+}
+
+.members-count {
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.member-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid #d9d7ce;
+}
+
+.member-identity {
+  min-width: 0;
+}
+
+.member-name {
+  margin: 0 0 6px;
+  color: #292925;
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.member-email {
+  margin: 0;
+  color: #68685f;
+  font-family: 'Cascadia Code', Consolas, 'Courier New', monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.member-row .badge {
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .members-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .members-header .button {
+    width: 100%;
+  }
+
+  .member-row {
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* Member management forms */
+.member-management {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid #d9d7ce;
+}
+
+.management-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.management-grid > form {
+  min-width: 0;
+}
+
+.management-grid h3 {
+  margin: 0 0 10px;
+  font-size: 1.5rem;
+}
+
+.management-help {
+  margin: 0 0 20px;
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.management-field {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.management-field select {
+  width: 100%;
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+.member-management > .notice {
+  margin-bottom: 20px;
+}
+
+@media (max-width: 760px) {
+  .management-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .management-grid > form + form {
+    padding-top: 28px;
+    border-top: 1px solid #d9d7ce;
+  }
+}
+/* Project and target configuration */
+.target-card {
+  padding: 24px 0;
+  border-top: 1px solid var(--border, #d9d7ce);
+  overflow-wrap: anywhere;
+}
+.scope-row {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid #d9d7ce;
+  border-radius: 8px;
+  min-width: 0;
+}
+.access-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  border: 1px solid #d9d7ce;
+  padding: 16px;
+}
+.access-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+textarea.input {
+  min-height: 90px;
+  resize: vertical;
+}
+.target-card code {
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
+.target-card .toolbar {
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .scope-row {
+    padding: 12px;
+  }
+  .member-row {
+    flex-wrap: wrap;
+  }
+}

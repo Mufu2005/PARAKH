@@ -1,0 +1,82 @@
+/* Billing inherits the existing typography and color theme. */
+.billing-section {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.billing-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+
+.billing-plan {
+  border: 1px solid var(--border, #d8d3c8);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-block: 0.75rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.billing-plan h3 {
+  margin-top: 0;
+}
+
+.billing-plan form,
+.billing-history {
+  display: grid;
+  gap: 0.8rem;
+  margin-block: 1rem;
+}
+
+.billing-section select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.8rem;
+  margin-top: 0.4rem;
+  border: 1px solid #aaa;
+  border-radius: 8px;
+  background: var(--surface, #faf8f2);
+  color: inherit;
+  font: inherit;
+}
+
+.billing-section input {
+  max-width: 100%;
+}
+
+.billing-section details {
+  margin-block: 1rem;
+}
+
+.billing-section summary {
+  cursor: pointer;
+  padding-block: 0.5rem;
+  font-weight: 700;
+}
+
+.billing-audit {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+}
+
+.billing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-block: 1rem;
+}
+
+@media (max-width: 600px) {
+  .billing-plan {
+    padding: 0.85rem;
+  }
+
+  .billing-actions > button {
+    width: 100%;
+  }
+}

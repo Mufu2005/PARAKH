@@ -1,0 +1,9 @@
+node_modules/
+**/dist/
+**/.venv/
+**/*.egg-info/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+package-lock.json
+services/agent/requirements*.txt

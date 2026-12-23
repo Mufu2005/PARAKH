@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parakh:health:v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "service", "status", "capabilities"],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "service": {
+      "enum": ["api", "agent"]
+    },
+    "status": {
+      "const": "ok"
+    },
+    "capabilities": {
+      "type": "array",
+      "maxItems": 0
+    }
+  }
+}

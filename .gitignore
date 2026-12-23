@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+.DS_Store
+Thumbs.db
+*.log
+artifacts/
+secrets/
+
+# PARAKH private billing files
+.env
+.private/
