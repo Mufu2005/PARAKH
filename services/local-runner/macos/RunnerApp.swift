@@ -3,10 +3,11 @@ import Foundation
 
 @main
 struct RunnerApp {
+    private static let delegate = RunnerDelegate()
+
     static func main() {
         let app = NSApplication.shared
         app.setActivationPolicy(.regular)
-        let delegate = RunnerDelegate()
         app.delegate = delegate
         app.run()
     }
