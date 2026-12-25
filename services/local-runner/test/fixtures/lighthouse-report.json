@@ -1,0 +1,19 @@
+{
+  "lighthouseVersion": "13.8.0",
+  "requestedUrl": "http://127.0.0.1:8080/app",
+  "categories": {
+    "performance": {
+      "title": "Performance",
+      "score": 0.82,
+      "auditRefs": [{"id": "largest-contentful-paint"}, {"id": "cumulative-layout-shift"}]
+    },
+    "seo": {"title": "SEO", "score": 0.91, "auditRefs": [{"id": "document-title"}]},
+    "accessibility": {"title": "Accessibility", "score": null, "auditRefs": []}
+  },
+  "audits": {
+    "largest-contentful-paint": {"id": "largest-contentful-paint", "title": "Largest Contentful Paint", "score": 0.5, "numericValue": 2400, "numericUnit": "millisecond"},
+    "cumulative-layout-shift": {"id": "cumulative-layout-shift", "title": "Cumulative Layout Shift", "score": 0.9, "numericValue": 0.07},
+    "unused-javascript": {"id": "unused-javascript", "title": "Reduce unused JavaScript", "description": "Remove unused scripts to improve loading.", "score": 0.1, "details": {"type": "opportunity", "overallSavingsMs": 850}},
+    "document-title": {"id": "document-title", "title": "Document has a title", "score": null, "scoreDisplayMode": "error", "errorMessage": "Audit could not evaluate the document"}
+  }
+}

@@ -1,0 +1,26 @@
+name: Build PARAKH Runner for Mac
+
+on:
+  push:
+    branches:
+      - feat/no-terminal-runner-setup
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build:packages
+      - run: sh services/local-runner/macos/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parakh-runner-macos-unsigned
+          path: dist/PARAKH-Runner-macOS.zip
